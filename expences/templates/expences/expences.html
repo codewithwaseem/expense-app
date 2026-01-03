@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Add Expences {% endblock title %}
+
+{% block content %}
+<div class="hp-main-layout-content">
+    <div class="row mb-32 gy-32">
+        <div class="col-12">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row justify-content-between">
+
+                            <div class="col-md-9">
+                                <nav aria-label="breadcrumb">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="#">Expences</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">My Expences</li>
+                                    </ol>
+                                </nav>
+                            </div>
+
+
+
+                            <div class="col-md-3">
+                                <a href="{% url 'addexpences' %}" class="btn btn-primary">Add Expences</a>
+                            </div>
+
+                            <h4>Expences</h4>
+                            <div class="col-md-4">
+                                <a href="{% url 'exportcsv' %}" class="btn btn-success mt-2">Export CSV</a>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <a href="{% url 'exportxls' %}" class="btn btn-primary mt-2">Export Excel</a>
+                            </div>
+
+                            <div class="col-md-4">
+                                <a href="#" class="btn btn-primary mt-2">Export PDF</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-borderless">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Amount</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Category</th>
+                                            <th scope="col">Description</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for expence in page_obj %}
+                                        <tr>
+                                            <td scope="row">{{forloop.counter}}</td>
+                                            <td>{{expence.amount}}</td>
+                                            <td>{{expence.date}}</td>
+                                            <td>{{expence.category}}</td>
+                                            <td>{{expence.description}}</td>
+                                            <td>
+                                                <a href="{% url 'update-expence' expence.id %}"
+                                                    class="btn btn-sm btn-warning">Edit</a>
+                                                <a href="{% url 'delete-expence' expence.id %}"
+                                                    class="btn btn-sm btn-danger">Delete</a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <small class="text-muted">
+                                            Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                                        </small>
+                                    </div>
+
+                                    <nav>
+                                        <ul class="pagination mb-0">
+                                            <!-- Previous -->
+                                            {% if page_obj.has_previous %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}"
+                                                    aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                </a>
+                                            </li>
+                                            {% else %}
+                                            <li class="page-item disabled">
+                                                <span class="page-link" aria-hidden="true">&laquo;</span>
+                                            </li>
+                                            {% endif %}
+
+                                            <!-- Page Numbers -->
+                                            {% for num in page_obj.paginator.page_range %}
+                                            {% if page_obj.number == num %}
+                                            <li class="page-item active">
+                                                <span class="page-link">{{ num }}</span>
+                                            </li>
+                                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                                <li class="page-item">
+                                                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                                </li>
+                                                {% endif %}
+                                                {% endfor %}
+
+                                                <!-- Next -->
+                                                {% if page_obj.has_next %}
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}"
+                                                        aria-label="Next">
+                                                        <span aria-hidden="true">&raquo;</span>
+                                                    </a>
+                                                </li>
+                                                {% else %}
+                                                <li class="page-item disabled">
+                                                    <span class="page-link" aria-hidden="true">&raquo;</span>
+                                                </li>
+                                                {% endif %}
+                                        </ul>
+                                    </nav>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock content %}
